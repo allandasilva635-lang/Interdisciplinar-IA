@@ -1,0 +1,88 @@
+PROJETO IA — FORMULÁRIO E RESULTADOS AUTOMÁTICOS
+================================================
+
+O que foi acrescentado
+----------------------
+- Nova seção "Pesquisa" no menu do site.
+- Espaço para incorporar um Google Forms.
+- Painel que mostra o total de respostas e gráficos de distribuição.
+- Consulta automática à planilha a cada 60 segundos e botão para atualizar.
+- API em Google Apps Script que envia somente resultados agregados, não as respostas individuais.
+
+IMPORTANTE
+----------
+O site está preparado, mas a conexão ainda precisa ser ativada na sua conta Google.
+Isso é necessário porque só você pode autorizar o acesso ao seu formulário/planilha e publicar o Apps Script.
+Não publique dados pessoais na planilha. A API ignora colunas com cabeçalhos como Nome, E-mail,
+Telefone, CPF, Matrícula e Endereço, mas revise seus campos antes de disponibilizar a pesquisa.
+
+ETAPA 1 — Criar/vincular o formulário
+-------------------------------------
+1. Abra o Google Forms e crie seu formulário.
+2. Na aba "Respostas", clique no ícone verde do Google Sheets para criar/vincular uma planilha.
+3. Envie uma resposta de teste para garantir que a planilha tenha os títulos das perguntas na primeira linha.
+
+ETAPA 2 — Publicar a API que lê os resultados
+---------------------------------------------
+1. Abra a planilha de respostas.
+2. Vá em Extensões > Apps Script.
+3. Apague o código de exemplo e cole todo o conteúdo do arquivo Codigo_Apps_Script.gs.
+4. Clique em Salvar.
+5. Clique em Implantar > Nova implantação.
+6. Selecione o tipo "App da Web".
+7. Em "Executar como", selecione você (sua conta).
+8. Em "Quem pode acessar", selecione "Qualquer pessoa" (a API publica apenas contagens agregadas).
+9. Clique em Implantar e autorize as permissões solicitadas pelo Google.
+10. Copie a URL do App da Web. Ela termina em /exec.
+
+Se o Google pedir autorização, confira que está usando a sua conta e permita a execução
+do script vinculado à sua própria planilha. Não compartilhe a planilha inteira publicamente.
+
+ETAPA 3 — Configurar os dois links no site
+------------------------------------------
+1. Abra o arquivo config.js.
+2. Em FORM_URL, cole a URL de incorporação do formulário:
+   - No Forms, clique em Enviar > <> (incorporar HTML).
+   - Copie apenas o endereço que aparece dentro de src="...".
+   - Ele normalmente começa com https://docs.google.com/forms/d/e/...
+3. Em API_URL, cole a URL /exec que você copiou ao implantar o Apps Script.
+4. Salve o arquivo.
+
+Exemplo (substitua pelos seus links reais):
+window.CONFIG_PESQUISA = {
+    FORM_URL: "https://docs.google.com/forms/d/e/SEU_ID/viewform",
+    API_URL: "https://script.google.com/macros/s/SEU_ID/exec"
+};
+
+ETAPA 4 — Publicar no GitHub Pages
+----------------------------------
+1. Extraia o ZIP no computador.
+2. Entre no repositório do seu site no GitHub.
+3. Envie/substitua TODOS os arquivos e pastas desta versão, mantendo a estrutura:
+   - index.html
+   - estilos.css
+   - config.js
+   - pesquisa.js
+   - Codigo_Apps_Script.gs (pode ficar no repositório como cópia de segurança)
+   - pasta imagens/
+4. Faça o commit das alterações.
+5. Aguarde o GitHub Pages atualizar e abra o endereço do site.
+
+TESTE
+-----
+1. Abra o site publicado.
+2. Vá até "Pesquisa" e envie uma resposta pelo formulário.
+3. Aguarde alguns segundos e clique em "Atualizar" no painel.
+4. O total e os gráficos devem refletir a nova resposta. O painel também consulta automaticamente
+   a cada 60 segundos.
+
+OBSERVAÇÕES
+-----------
+- A atualização não é instantânea no exato segundo do envio: o painel consulta novamente a cada minuto
+  ou quando alguém clica em "Atualizar".
+- Se alterar as perguntas ou a planilha, a API usa os títulos da primeira linha para montar os gráficos.
+- Para uma pesquisa de múltipla escolha, os gráficos ficam mais claros. Respostas abertas também são
+  contadas, mas cada texto diferente vira uma categoria.
+- A seção ainda mostra uma mensagem de configuração até que FORM_URL e API_URL sejam preenchidos.
+- Se o formulário ou os resultados não aparecerem, confira se a implantação do Apps Script está como
+  "Qualquer pessoa" e se você copiou a URL terminada em /exec, não a URL de edição.
