@@ -516,3 +516,26 @@ header#cabecalho {
     .pesquisa-grade { grid-template-columns: 1fr; }
     .pesquisa-painel { padding: 15px; }
 }
+
+/* video */
+
+iframe.learning {
+    width: 100%;
+    height: 400px;
+
+}
+
+/* titulo do site */
+
+.titulo{
+    display: flex;
+    align-items: center;
+    justify-content: center; /* opcional */
+    gap: 15px;
+}
+
+.logo{
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+}
